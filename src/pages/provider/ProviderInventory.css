@@ -1,0 +1,578 @@
+
+/* =========================================
+   PROVIDER INVENTORY — SHARED DESIGN
+========================================= */
+
+.provider-page {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 42px 0 64px;
+  color: var(--text-primary, #172033);
+}
+
+.provider-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.provider-eyebrow,
+.inventory-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.provider-page-header h1 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.provider-page-header p {
+  margin: 9px 0 0;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.provider-facility-select {
+  display: grid;
+  gap: 8px;
+  min-width: 220px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.provider-facility-select select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 11px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  outline: none;
+}
+
+.provider-facility-select select:focus {
+  border-color: #3985df;
+  box-shadow: 0 0 0 3px rgba(57, 133, 223, 0.12);
+}
+
+.provider-facility-heading {
+  margin: 0 0 24px;
+  padding: 19px 22px;
+  border: 1px solid #e5eaf1;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.provider-facility-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.provider-facility-heading p {
+  margin: 6px 0 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+/* =========================================
+   INVENTORY SECTION
+========================================= */
+
+.provider-inventory-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.inventory-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.inventory-section-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.inventory-section-heading p {
+  margin: 7px 0 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inventory-total {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 155px;
+  padding: 15px 19px;
+  border: 1px solid #dce9fb;
+  border-radius: 14px;
+  background: #eff6ff;
+}
+
+.inventory-total span {
+  color: #58718e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.inventory-total strong {
+  color: #2468bb;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.blood-total {
+  border-color: #f4dfe2;
+  background: #fff4f4;
+}
+
+.blood-total strong {
+  color: #c53d4b;
+}
+
+/* =========================================
+   HOSPITAL INVENTORY CARDS
+========================================= */
+
+.bed-inventory-grid,
+.blood-inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.inventory-stat-card {
+  position: relative;
+  min-width: 0;
+  padding: 23px;
+  overflow: hidden;
+  border: 1px solid #e6ebf2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(25, 45, 75, 0.045);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.inventory-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #d2dce9;
+  box-shadow: 0 13px 28px rgba(25, 45, 75, 0.09);
+}
+
+.inventory-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inventory-icon,
+.blood-group-icon {
+  display: grid;
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 14px;
+  background: #eff6ff;
+  font-size: 23px;
+}
+
+.inventory-general .inventory-icon {
+  background: #edf5ff;
+}
+
+.inventory-icu .inventory-icon {
+  background: #f3efff;
+}
+
+.inventory-ventilator .inventory-icon {
+  background: #eaf9f2;
+}
+
+.inventory-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-available {
+  background: #e9f8ef;
+  color: #21834b;
+}
+
+.status-empty,
+.status-low {
+  background: #fff0e8;
+  color: #c05b2c;
+}
+
+.inventory-card-value {
+  margin-top: 23px;
+  color: #18243a;
+  font-size: 39px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.inventory-stat-card h3 {
+  margin: 10px 0 0;
+  color: #27364c;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.inventory-stat-card > p {
+  min-height: 20px;
+  margin: 7px 0 20px;
+  color: #8290a3;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.inventory-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f5;
+  color: #8390a2;
+  font-size: 11px;
+}
+
+.inventory-card-footer strong {
+  color: #52647a;
+  font-size: 11px;
+}
+
+/* =========================================
+   BLOOD BANK SUMMARY
+========================================= */
+
+.blood-inventory-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.blood-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.blood-summary-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff0f1;
+  color: #c53d4b;
+  font-size: 18px;
+}
+
+.blood-summary-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blood-summary-item strong {
+  color: #243249;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.blood-summary-item div span {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+/* =========================================
+   BLOOD GROUP CARDS
+========================================= */
+
+.blood-inventory-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.blood-stat-card {
+  border-top: 3px solid #e6a3aa;
+}
+
+.blood-stat-available {
+  border-top-color: #48a978;
+}
+
+.blood-stat-low {
+  border-top-color: #df8c53;
+}
+
+.blood-group-icon {
+  background: #fff0f1;
+}
+
+.blood-group-name {
+  margin-top: 19px;
+  color: #c53d4b;
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -0.7px;
+}
+
+.blood-stat-card .inventory-card-value {
+  margin-top: 9px;
+}
+
+.inventory-empty-state {
+  padding: 42px 20px;
+  border: 1px dashed #d7dee9;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.inventory-empty-state > span {
+  font-size: 35px;
+}
+
+.inventory-empty-state h3 {
+  margin: 12px 0 6px;
+  color: #26354a;
+  font-size: 17px;
+}
+
+.inventory-empty-state p {
+  margin: 0;
+  color: #8290a3;
+  font-size: 13px;
+}
+
+/* =========================================
+   LOADING / EMPTY / ERROR STATES
+========================================= */
+
+.provider-page-loading,
+.provider-page-empty {
+  width: min(900px, calc(100% - 40px));
+  margin: 55px auto;
+  padding: 35px;
+  border: 1px solid #e6ebf2;
+  border-radius: 17px;
+  background: #fff;
+  text-align: center;
+}
+
+.provider-page-empty h2 {
+  margin: 0 0 8px;
+}
+
+.provider-page-empty p {
+  color: #718096;
+  font-size: 14px;
+}
+
+.provider-error {
+  margin: 0 0 20px;
+  padding: 13px 16px;
+  border: 1px solid #f3caca;
+  border-radius: 10px;
+  background: #fff3f3;
+  color: #b42332;
+  font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .bed-inventory-grid,
+  .blood-inventory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .provider-page {
+    width: calc(100% - 30px);
+    padding: 27px 0 45px;
+  }
+
+  .provider-page-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .provider-facility-select {
+    width: 100%;
+  }
+
+  .inventory-section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .inventory-total {
+    width: 100%;
+  }
+
+  .bed-inventory-grid,
+  .blood-inventory-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .blood-inventory-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .inventory-stat-card {
+    padding: 20px;
+  }
+}
+
+
+
+/* =========================================
+   TOTAL / AVAILABLE / UNAVAILABLE SUMMARY
+========================================= */
+
+.inventory-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.inventory-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 19px 21px;
+  border: 1px solid #e5eaf1;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.inventory-overview-card span {
+  color: #718096;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.inventory-overview-card strong {
+  color: #243249;
+  font-size: 27px;
+  font-weight: 850;
+}
+
+.inventory-overview-card.overview-available {
+  border-color: #d4ecdf;
+  background: #f0faf4;
+}
+
+.inventory-overview-card.overview-available strong {
+  color: #21834b;
+}
+
+.inventory-overview-card.overview-unavailable {
+  border-color: #f2dfd6;
+  background: #fff7f3;
+}
+
+.inventory-overview-card.overview-unavailable strong {
+  color: #c05b2c;
+}
+
+.resource-quantity-list {
+  display: grid;
+  gap: 0;
+  margin-top: 17px;
+  border-top: 1px solid #edf0f5;
+}
+
+.resource-quantity-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.resource-quantity-list div:last-child {
+  border-bottom: 0;
+}
+
+.resource-quantity-list span {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.resource-quantity-list strong {
+  color: #35465d;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.status-unconfigured {
+  background: #f0f2f5;
+  color: #697789;
+}
+
+.inventory-dash {
+  color: #a0aaba;
+}
+
+@media (max-width: 600px) {
+  .inventory-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .inventory-overview-card {
+    padding: 15px 17px;
+  }
+
+  .inventory-overview-card strong {
+    font-size: 23px;
+  }
+}
+

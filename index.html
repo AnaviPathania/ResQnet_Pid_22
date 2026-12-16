@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ResQnet is a student-built prototype for coordinated emergency medical resource discovery." />
+    <title>ResQnet | Emergency Medical Resource Coordination</title>
+  </head>
+    <body>
+    <script>
+      // Runs before React loads, so a dark-mode visitor never sees a
+      // flash of the light theme while the page boots.
+      (function () {
+        var saved = localStorage.getItem("resqnet-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

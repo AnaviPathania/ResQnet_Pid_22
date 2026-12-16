@@ -1,0 +1,139 @@
+.find-ambulance-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+  color: #0f172a;
+}
+
+/* HEADER */
+
+.ambulance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 22px 50px;
+
+  background: #ffffff;
+  border-bottom: 2px solid #bfdbfe;
+}
+
+.ambulance-logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.ambulance-logo span {
+  color: #ef4444;
+}
+
+.ambulance-header > span {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+/* CONTENT */
+
+.find-ambulance-content {
+  max-width: 1000px;
+  margin: auto;
+
+  padding: 60px 30px;
+}
+
+.ambulance-label {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+.find-ambulance-content h1 {
+  font-size: 42px;
+
+  margin: 10px 0;
+  color: #0e7490;
+}
+
+.ambulance-description {
+  color: #475569;
+
+  font-size: 17px;
+
+  margin-bottom: 30px;
+}
+
+/* SEARCH */
+
+.find-ambulance-content > input {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 15px 18px;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 2px solid #93c5fd;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.08);
+}
+
+.find-ambulance-content > input:focus {
+  outline: none;
+
+  border-color: #ef4444;
+}
+
+/* AMBULANCE LIST */
+
+.ambulance-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.ambulance-card {
+  display: grid;
+
+  grid-template-columns: 1fr auto auto auto;
+
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 2px solid #bbf7d0;
+
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(14, 116, 144, 0.1);
+}
+
+.ambulance-info {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+.ambulance-icon {
+  font-size: 32px;
+}
+
+.resource-demo-notice { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; border-radius: 10px; padding: 14px 16px; margin: 16px 0; line-height: 1.5; }

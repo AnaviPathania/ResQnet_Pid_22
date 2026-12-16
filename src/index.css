@@ -1,0 +1,222 @@
+/* =========================================================================
+   ResQnet — Global theme
+   Central place for CSS variables (custom properties) so every component
+   shares one consistent palette / spacing scale instead of re-declaring
+   colours locally. Component-specific styles live in their OWN .css file
+   (Navbar.css, Footer.css, ...) and simply reference these variables —
+   this is what "CSS variables" from the syllabus is really for: a single
+   source of truth you can change in one place.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Colour palette ----------------------------------------------------- */
+  --color-bg: #F6F8F9;
+  --color-surface: #FFFFFF;
+  --color-text: #16232C;
+  --color-text-muted: #5B6B76;
+  --color-border: #E1E7EA;
+
+  --color-primary: #0F5C5C;      /* deep teal — trust / clinical calm     */
+  --color-primary-dark: #0A4040;
+
+  --color-emergency: #D7263D;    /* used sparingly: SOS + urgent states   */
+  --color-emergency-dark: #B01F32;
+
+  --color-accent: #F2A93B;       /* warm amber — alerts / highlights      */
+  --color-success: #2E8B57;      /* "available" / "online" states         */
+
+  /* Typography ---------------------------------------------------------- */
+  --font-display: 'Space Grotesk', sans-serif; /* headings, brand, nav    */
+  --font-body: 'Inter', system-ui, sans-serif; /* paragraphs, body copy   */
+
+  /* Spacing scale — used instead of magic numbers everywhere ------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  --container-width: 1140px;
+}
+/* Dark mode — same variable names, different values. Toggled by adding
+   data-theme="dark" to <html> (see useTheme.js). Everything that already
+   uses var(--color-*) switches automatically — no other CSS needs to change. */
+html[data-theme="dark"] {
+  --color-bg: #0F1719;
+  --color-surface: #17211F;
+  --color-text: #E7EEF0;
+  --color-text-muted: #9FB0B5;
+  --color-border: #26332F;
+
+  --color-primary: #3FA79E;
+  --color-primary-dark: #2C8079;
+
+  --color-emergency: #FF5D72;
+  --color-emergency-dark: #E23E56;
+
+  --color-accent: #F5C065;
+  --color-success: #4CC488;
+}
+
+/* Smooth transition instead of an abrupt flip */
+body, .navbar, .footer {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+/* Reset ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0 0 var(--space-3);
+  line-height: 1.2;
+}
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+button { font-family: inherit; cursor: pointer; }
+
+/* Respect visitors who've asked their OS for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.navbar-links {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.navbar-links a {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.navbar-links a.active {
+  color: var(--color-primary);
+  background: var(--color-bg);
+}
+.sub-navbar-links {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.sub-navbar-links a {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.sub-navbar-links a.active {
+  color: var(--color-primary);
+  background: var(--color-bg);
+}
+
+/* =========================================================================
+   Motion & polish layer — shared across the whole app
+   ========================================================================= */
+
+html { scroll-behavior: auto; }
+
+::selection { background: var(--color-accent); color: var(--color-text); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Page transition, keyed by route in App.jsx */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-transition {
+  animation: pageFadeIn 0.35s ease;
+}
+
+/* Scroll-reveal utility — add className="reveal" to any element, and
+   useScrollReveal() adds "is-visible" once it enters the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shimmer skeleton, for isLoading states instead of plain "Loading..." text */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-border) 25%, var(--color-bg) 50%, var(--color-border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-transition, .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* Final presentation polish: stable layouts, clear controls and no hover jumping. */
+button, .hero-btn, .navbar a, .service-card, .hospital-card, .bank-card, .fleet-card {
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled) { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+.page-transition { animation: none; }
+.reveal { opacity: 1; transform: none; transition: opacity .25s ease; }
+.reveal:not(.is-visible) { opacity: 1; }
+.service-card:hover, .hospital-card:hover, .bank-card:hover, .fleet-card:hover,
+.hero-btn:hover, .navbar__brand:hover, .navbar-links a:hover,
+.step:hover .step-number, .service-card:hover .service-icon,
+.hospital-card:hover .hospital-card-icon, .bank-card:hover .bank-card-icon,
+.fleet-card:hover .fleet-card-icon { transform: none !important; }
+.service-card, .hospital-card, .bank-card, .fleet-card { transition: box-shadow .18s ease, border-color .18s ease; }
+.service-card:hover, .hospital-card:hover, .bank-card:hover, .fleet-card:hover {
+  box-shadow: 0 10px 24px rgba(22, 35, 44, .09);
+}
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(15, 92, 92, .35); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+}
+/* Keep hover interactions visually responsive without moving the layout. */
+[class*="card"]:hover, [class*="tile"]:hover, [class*="resource"]:hover,
+button:hover, button:active, a[class*="btn"]:hover { transform: none !important; }

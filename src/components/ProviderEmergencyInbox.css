@@ -1,0 +1,307 @@
+
+/* =========================================
+   RESQNET — PROVIDER EMERGENCY INBOX
+   ========================================= */
+
+.provider-emergency-inbox {
+  --inbox-accent: #087e78;
+  --inbox-border: #dce9e4;
+
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 30px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid var(--inbox-border);
+  border-radius: 20px;
+  box-shadow: 0 7px 24px rgba(26, 65, 56, 0.055);
+}
+
+.provider-inbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e6efea;
+}
+
+.provider-inbox-header h2 {
+  color: #153f40;
+  font-size: 1.35rem;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+}
+
+.provider-inbox-header p {
+  color: #718680;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.provider-inbox-header button {
+  padding: 10px 17px;
+  color: #087e78;
+  background: #e5f4ee;
+  border: 1px solid #c5e5d8;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.provider-inbox-header button:hover:not(:disabled) {
+  background: #d2eee2;
+  transform: translateY(-2px);
+}
+
+.provider-inbox-header button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Feedback messages */
+.provider-inbox-error,
+.provider-inbox-success {
+  padding: 13px 16px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 17px;
+}
+
+.provider-inbox-error {
+  color: #a51f35;
+  background: #fcebed;
+  border: 1px solid #f3c8d0;
+}
+
+.provider-inbox-success {
+  color: #176c49;
+  background: #e5f5ec;
+  border: 1px solid #c6e9d5;
+}
+
+/* Loading and empty messages */
+.provider-emergency-inbox > p:not(.provider-inbox-error):not(.provider-inbox-success) {
+  color: #718680;
+  padding: 22px;
+  text-align: center;
+  background: #f5f9f7;
+  border: 1px dashed #cfdfd7;
+  border-radius: 12px;
+}
+
+/* Request grid */
+.provider-inbox-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 17px;
+}
+
+.provider-inbox-card {
+  min-width: 0;
+  padding: 19px;
+  background: #fbfdfc;
+  border: 1px solid #e0ebe5;
+  border-radius: 15px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.provider-inbox-card:hover {
+  transform: translateY(-3px);
+  border-color: #b7ddcb;
+  box-shadow: 0 10px 22px rgba(24, 91, 68, 0.075);
+}
+
+.provider-inbox-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.provider-inbox-card-header h3 {
+  color: #174746;
+  font-size: 1.02rem;
+  font-weight: 850;
+  margin: 0 0 6px;
+}
+
+.provider-inbox-card-header > div > span {
+  color: #81928c;
+  font-size: 0.77rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Request status */
+.provider-response-status {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 30px;
+  background: #fff4d9;
+  color: #94600a;
+  font-size: 0.73rem;
+  font-weight: 850;
+  text-transform: capitalize;
+}
+
+.provider-response-status.accepted {
+  color: #176c49;
+  background: #e1f4e9;
+}
+
+.provider-response-status.rejected {
+  color: #a51f35;
+  background: #fcebed;
+}
+
+.provider-inbox-card > p {
+  color: #627a72;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.provider-inbox-card > p strong {
+  color: #294b46;
+}
+
+/* Quantities */
+.provider-inbox-quantities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 17px 0;
+}
+
+.provider-inbox-quantities span {
+  display: flex;
+  align-items: center;
+  min-height: 39px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  background: #eef6f2;
+  border: 1px solid #e1ede6;
+  border-radius: 9px;
+  color: #41655a;
+  font-size: 0.77rem;
+  font-weight: 750;
+}
+
+/* Quantity input */
+.provider-inbox-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #315b51;
+  font-size: 0.83rem;
+  font-weight: 800;
+  margin-top: 17px;
+}
+
+.provider-inbox-card input {
+  width: 100%;
+  min-height: 43px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: #fff;
+  color: #234b45;
+  border: 1px solid #cbded4;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.provider-inbox-card input:focus {
+  outline: none;
+  border-color: #087e78;
+  box-shadow: 0 0 0 3px rgba(8, 126, 120, 0.12);
+}
+
+.provider-inbox-card input:disabled {
+  background: #f0f3f1;
+  cursor: not-allowed;
+}
+
+/* Accept and reject */
+.provider-inbox-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.provider-inbox-actions button {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.provider-inbox-actions button:first-child {
+  color: #fff;
+  background: linear-gradient(135deg, #087e78, #09635e);
+}
+
+.provider-inbox-actions button:last-child {
+  color: #a32a3d;
+  background: #fbecef;
+  border: 1px solid #efcbd2;
+}
+
+.provider-inbox-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(30, 65, 55, 0.12);
+}
+
+.provider-inbox-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.provider-inbox-card small {
+  display: block;
+  color: #ad3545;
+  font-size: 0.78rem;
+  font-weight: 750;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .provider-emergency-inbox {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .provider-inbox-header {
+    align-items: flex-start;
+  }
+
+  .provider-inbox-list {
+    grid-template-columns: 1fr;
+  }
+
+  .provider-inbox-card {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .provider-emergency-inbox *,
+  .provider-emergency-inbox *::before,
+  .provider-emergency-inbox *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

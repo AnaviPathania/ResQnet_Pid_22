@@ -1,0 +1,356 @@
+.bloodbank-provider-dashboard {
+  width: min(1180px, calc(100% - 40px));
+  margin: 35px auto 65px;
+  color: #172033;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  margin-bottom: 26px;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-header h1 {
+  margin: 6px 0 9px;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-header > div > p:last-child {
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.bloodbank-provider-dashboard .provider-eyebrow {
+  margin: 0;
+  color: #a13c55;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.bloodbank-provider-dashboard .provider-welcome-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 27px 30px;
+  border-radius: 19px;
+  background: linear-gradient(120deg, #fff0f2, #fff6f6 65%, #fff1e9);
+  border: 1px solid #f3dce1;
+  margin-bottom: 22px;
+}
+
+.bloodbank-provider-dashboard .provider-welcome-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #a13c55;
+}
+
+.bloodbank-provider-dashboard .provider-welcome-card h2 {
+  font-size: 1.55rem;
+  margin: 9px 0 5px;
+}
+
+.bloodbank-provider-dashboard .provider-welcome-card p {
+  margin: 0;
+  color: #64748b;
+}
+
+.bloodbank-provider-dashboard .provider-verified-badge {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #dff5e9;
+  color: #176b46;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.bloodbank-provider-dashboard .provider-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.bloodbank-provider-dashboard .provider-overview-stat {
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 15px;
+  padding: 21px;
+  box-shadow: 0 5px 17px rgba(15, 23, 42, 0.045);
+}
+
+.bloodbank-provider-dashboard .provider-overview-stat span,
+.bloodbank-provider-dashboard .provider-overview-stat small {
+  display: block;
+  color: #64748b;
+}
+
+.bloodbank-provider-dashboard .provider-overview-stat strong {
+  display: block;
+  margin: 10px 0 5px;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+
+.bloodbank-provider-dashboard .provider-overview-stat small {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-section {
+  margin-top: 34px;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-section-heading h2 {
+  margin: 5px 0 0;
+  font-size: 1.4rem;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-section-heading > a {
+  color: #a13c55;
+  text-decoration: none;
+  font-weight: 750;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-section-heading > a:hover {
+  text-decoration: underline;
+}
+
+.blood-group-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.blood-group-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #f0dfe3;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #fffafb);
+  box-shadow: 0 5px 17px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blood-group-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 23px rgba(15, 23, 42, 0.08);
+}
+
+.blood-group-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.blood-group-symbol {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 13px;
+  background: #fde8ed;
+  color: #a32948;
+  font-size: 1.2rem;
+  font-weight: 850;
+}
+
+.blood-group-label {
+  color: #9b8790;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.blood-group-quantity {
+  display: block;
+  color: #176b46;
+  font-size: 1.65rem;
+  letter-spacing: -0.04em;
+}
+
+.blood-group-quantity span {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.blood-group-card > p {
+  margin: 9px 0 12px;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.blood-stock-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.blood-stock-status.available {
+  color: #176b46;
+  background: #e2f5e9;
+}
+
+.blood-stock-status.low {
+  color: #98621a;
+  background: #fff2d8;
+}
+
+.blood-group-not-configured {
+  display: block;
+  color: #8a641c;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+.bloodbank-provider-dashboard .provider-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.bloodbank-provider-dashboard .provider-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 15px;
+  box-shadow: 0 5px 17px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bloodbank-provider-dashboard .provider-quick-action:hover {
+  transform: translateY(-3px);
+  border-color: #edbdca;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.bloodbank-provider-dashboard .provider-quick-action > span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #fde8ed;
+  font-size: 1.4rem;
+}
+
+.bloodbank-provider-dashboard .provider-quick-action > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.bloodbank-provider-dashboard .provider-quick-action h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.bloodbank-provider-dashboard .provider-quick-action p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.bloodbank-provider-dashboard .provider-quick-action > strong {
+  color: #a13c55;
+  font-size: 1.3rem;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-loading,
+.bloodbank-provider-dashboard .provider-dashboard-empty {
+  margin: 65px auto;
+  padding: 35px;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-muted {
+  color: #64748b;
+}
+
+.bloodbank-provider-dashboard .provider-dashboard-alert {
+  margin: 15px 0;
+  padding: 13px 16px;
+  border-radius: 10px;
+  color: #a33131;
+  background: #fdeaea;
+}
+
+@media (max-width: 900px) {
+  .blood-group-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .bloodbank-provider-dashboard .provider-quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .bloodbank-provider-dashboard {
+    width: calc(100% - 28px);
+    margin-top: 25px;
+  }
+
+  .bloodbank-provider-dashboard .provider-dashboard-header,
+  .bloodbank-provider-dashboard .provider-welcome-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bloodbank-provider-dashboard .provider-overview-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-group-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .bloodbank-provider-dashboard .provider-dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .bloodbank-provider-dashboard .provider-welcome-card {
+    padding: 22px;
+  }
+
+  .bloodbank-provider-dashboard .provider-verified-badge {
+    align-self: flex-start;
+  }
+}

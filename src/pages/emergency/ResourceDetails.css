@@ -1,0 +1,137 @@
+.resource-details-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #000000;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 50px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.details-logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.details-logo span {
+  color: #e63946;
+}
+
+.details-header span {
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.details-content {
+  max-width: 800px;
+  margin: auto;
+  padding: 60px 30px;
+}
+
+.details-label {
+  color: #e63946;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.details-content h1 {
+  font-size: 44px;
+  margin: 12px 0 8px;
+  color: #000000;
+}
+
+.details-location {
+  color: #000000;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.details-card {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  padding: 10px 25px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row span {
+  color: #000000;
+}
+
+.detail-row strong {
+  color: #000000;
+}
+
+.details-info {
+  margin-top: 25px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+}
+
+.details-info h2 {
+  margin-top: 0;
+  font-size: 21px;
+  color: #000000;
+}
+
+.details-info p {
+  color: #000000;
+  line-height: 1.6;
+}
+
+.request-button {
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #e63946;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.request-button:hover {
+  background: #ff4d5a;
+}
+
+@media (max-width: 600px) {
+  .details-header {
+    padding: 20px;
+  }
+
+  .details-content {
+    padding: 40px 20px;
+  }
+
+  .details-content h1 {
+    font-size: 34px;
+  }
+
+  .detail-row {
+    gap: 20px;
+  }
+}

@@ -1,0 +1,193 @@
+.donor-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+.donor-container h1 {
+  color: var(--color-primary);
+}
+
+/* ---------- Reusable card (used by Card.jsx, StatCard.jsx, NotificationItem.jsx) ----------
+   NOTE: because every dashboard's .css file gets bundled together, this is
+   effectively the ONE global definition for .card/.btn/.status-badge used
+   across Hospital, Ambulance, Blood Bank, Admin, and Donor alike — so the
+   "highlighted, animated box" treatment below applies to every dashboard
+   in the app, not just this one. */
+.card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: 0 1px 2px rgba(22, 35, 44, 0.04);
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* A thin accent bar along the top, invisible until hover/focus — the
+   "highlighted box" effect requested for every card across the app. */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 92, 92, 0.14);
+  border-color: var(--color-primary);
+}
+.card:hover::before,
+.card:focus-within::before {
+  transform: scaleX(1);
+}
+
+.card h2 {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: var(--space-1);
+}
+
+/* ---------- Stat grid (DonorDashboard) ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.stat-grid .card {
+  text-align: center;
+  margin-bottom: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-grid .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 35, 44, 0.08);
+}
+
+/* ---------- Card grid (Shortages) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.card-grid .card {
+  margin-bottom: 0;
+  border-left: 4px solid var(--color-accent);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+  border: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 16px rgba(15, 92, 92, 0.3);
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+/* ---------- Status badge ---------- */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status-available { background: #E3F5EC; color: var(--color-success); }
+.status-low { background: #FDF1DA; color: #8A6400; }
+.status-critical {
+  background: #FBE7E9;
+  color: var(--color-emergency-dark);
+  animation: statusCriticalPulse 1.6s ease-in-out infinite;
+}
+@keyframes statusCriticalPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(215, 38, 61, 0.35); }
+  50% { box-shadow: 0 0 0 4px rgba(215, 38, 61, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .status-critical { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Forms (DonorProfile) ---------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  max-width: 360px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.form-group input {
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.15);
+}
+
+/* ---------- Donation history list ---------- */
+.donor-container ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.donor-container li {
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border-bottom: none !important;
+}
+
+.donor-container li a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .stat-grid, .card-grid { grid-template-columns: 1fr; }
+}

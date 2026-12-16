@@ -1,0 +1,263 @@
+.find-blood-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+  color: #0f172a;
+}
+
+/* HEADER */
+
+.blood-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 22px 50px;
+
+  background: #ffffff;
+  border-bottom: 2px solid #bfdbfe;
+}
+
+.blood-logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.blood-logo span {
+  color: #ef4444;
+}
+
+.blood-header > span {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+/* CONTENT */
+
+.find-blood-content {
+  max-width: 1000px;
+  margin: auto;
+
+  padding: 60px 30px;
+}
+
+.blood-label {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+.find-blood-content h1 {
+  font-size: 42px;
+  margin: 10px 0;
+  color: #0e7490;
+}
+
+.blood-description {
+  color: #475569;
+
+  font-size: 17px;
+
+  margin-bottom: 30px;
+}
+
+/* FILTER */
+
+.blood-filter {
+  display: flex;
+  flex-direction: column;
+
+  width: 300px;
+
+  margin-bottom: 35px;
+}
+
+.blood-filter label {
+  margin-bottom: 8px;
+
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.blood-filter select {
+  padding: 14px;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 2px solid #93c5fd;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.08);
+}
+
+.blood-filter select:focus {
+  outline: none;
+
+  border-color: #ef4444;
+}
+
+/* BLOOD BANK CARDS */
+
+.blood-bank-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.blood-bank-card {
+  display: grid;
+
+  grid-template-columns: 1fr auto auto auto;
+
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 2px solid #bbf7d0;
+
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(14, 116, 144, 0.1);
+}
+
+.blood-bank-info {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+.blood-icon {
+  font-size: 30px;
+}
+
+.blood-bank-info h2 {
+  margin: 0 0 7px;
+
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.blood-bank-info p {
+  margin: 0;
+
+  color: #64748b;
+}
+
+/* BLOOD GROUP */
+
+.blood-group {
+  padding: 10px 14px;
+
+  background: #fee2e2;
+
+  color: #dc2626;
+
+  border: 2px solid #fca5a5;
+
+  border-radius: 8px;
+
+  font-weight: bold;
+}
+
+/* UNITS */
+
+.blood-units {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+}
+
+.blood-units strong {
+  font-size: 25px;
+
+  color: #16a34a;
+}
+
+.blood-units span {
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+/* BUTTON */
+
+.blood-bank-card button {
+  padding: 11px 18px;
+
+  background: transparent;
+
+  color: #0f172a;
+
+  border: 2px solid #93c5fd;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.blood-bank-card button:hover {
+  background: #ef4444;
+
+  border-color: #ef4444;
+  color: white;
+}
+
+/* NO RESULTS */
+
+.blood-no-results {
+  text-align: center;
+
+  color: #64748b;
+
+  padding: 40px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+  .blood-header {
+    padding: 20px;
+  }
+
+  .find-blood-content {
+    padding: 40px 20px;
+  }
+
+  .find-blood-content h1 {
+    font-size: 32px;
+  }
+
+  .blood-filter {
+    width: 100%;
+  }
+
+  .blood-bank-card {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-units {
+    align-items: flex-start;
+  }
+
+  .blood-bank-card button {
+    width: 100%;
+  }
+
+}.resource-demo-notice { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; border-radius: 10px; padding: 14px 16px; margin: 16px 0; line-height: 1.5; }

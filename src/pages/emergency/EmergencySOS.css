@@ -1,0 +1,312 @@
+.sos-page {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+  color: #0f172a;
+}
+
+/* ---------- Emergency light bar: real ambulance-style red/blue flash ---------- */
+.siren-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  height: 8px;
+}
+.siren-bar span { flex: 1; }
+.siren-bar span:nth-child(odd) {
+  background: #ff3b30;
+  animation: sirenRedFlash 1s steps(1, end) infinite;
+}
+.siren-bar span:nth-child(even) {
+  background: #1f6feb;
+  animation: sirenBlueFlash 1s steps(1, end) infinite;
+}
+@keyframes sirenRedFlash {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+@keyframes sirenBlueFlash {
+  0%, 49% { opacity: 0.25; }
+  50%, 100% { opacity: 1; }
+}
+
+/* A slow pulsing red glow around the whole viewport while an SOS is being
+   filled out, reinforcing the urgency without being unreadable. */
+.sos-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 0 rgba(215, 38, 61, 0);
+  animation: sirenVignette 2.4s ease-in-out infinite;
+}
+@keyframes sirenVignette {
+  0%, 100% { box-shadow: inset 0 0 40px 0 rgba(215, 38, 61, 0); }
+  50% { box-shadow: inset 0 0 90px 6px rgba(215, 38, 61, 0.28); }
+}
+
+.sos-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sos-mode-icon {
+  width: 16px;
+  height: 16px;
+  animation: sirenIconPulse 1s ease-in-out infinite;
+}
+@keyframes sirenIconPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.6; }
+}
+
+.send-sos-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.send-sos-button-icon {
+  width: 18px;
+  height: 18px;
+  animation: sirenIconPulse 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siren-bar span, .sos-page::after, .sos-mode-icon, .send-sos-button-icon {
+    animation: none !important;
+  }
+}
+
+/* HEADER */
+
+.sos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 22px 50px;
+
+  background: #ffffff;
+  border-bottom: 2px solid #bfdbfe;
+}
+
+.sos-logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.sos-logo span {
+  color: #ef4444;
+}
+
+.sos-header > span {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+/* CONTENT */
+
+.sos-content {
+  max-width: 900px;
+  margin: auto;
+
+  padding: 60px 30px;
+}
+
+.sos-title {
+  margin-bottom: 35px;
+}
+
+.sos-title > p:first-child {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+.sos-title h1 {
+  font-size: 44px;
+
+  margin: 10px 0;
+  color: #0e7490;
+}
+
+.sos-title h2 {
+  font-size: 20px;
+
+  font-weight: normal;
+
+  color: #334155;
+
+  margin-bottom: 15px;
+}
+
+.sos-title p:last-child {
+  color: #475569;
+
+  line-height: 1.6;
+}
+
+/* FORM CARD */
+
+.sos-card {
+  background: #ffffff;
+
+  border: 2px solid #bfdbfe;
+
+  border-radius: 18px;
+
+  padding: 35px;
+  box-shadow: 0 8px 24px rgba(14, 116, 144, 0.1);
+}
+
+.sos-card label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.sos-card select,
+.sos-card textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  background: #f0f9ff;
+
+  color: #0f172a;
+
+  border: 2px solid #93c5fd;
+
+  border-radius: 10px;
+
+  padding: 14px;
+
+  font-size: 15px;
+
+  margin-bottom: 25px;
+}
+
+.sos-card select:focus,
+.sos-card textarea:focus {
+  outline: none;
+
+  border-color: #ef4444;
+}
+
+.sos-card textarea {
+  min-height: 120px;
+
+  resize: vertical;
+
+  font-family: inherit;
+}
+
+/* WARNING */
+
+.sos-warning {
+  background: #fef2f2;
+
+  border: 2px solid #fca5a5;
+
+  border-radius: 10px;
+
+  padding: 15px;
+
+  margin-bottom: 25px;
+}
+
+.sos-warning strong {
+  color: #dc2626;
+}
+
+.sos-warning p {
+  color: #7f1d1d;
+
+  margin: 7px 0 0;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+/* BUTTON */
+
+.send-sos-button {
+  width: 100%;
+
+  padding: 16px;
+
+  background: #ef4444;
+
+  color: white;
+
+  border: 2px solid #dc2626;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.send-sos-button:hover {
+  background: #dc2626;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+  .sos-header {
+    padding: 20px;
+  }
+
+  .sos-content {
+    padding: 40px 20px;
+  }
+
+  .sos-title h1 {
+    font-size: 34px;
+  }
+
+  .sos-card {
+    padding: 25px 20px;
+  }
+
+}
+/* Clear, stable form controls for the selection demo */
+.sos-page::after { animation: none; }
+.siren-bar span, .sos-mode-icon, .send-sos-button-icon { animation: none; }
+.sos-content { max-width: 980px; padding: 54px 28px 72px; }
+.sos-title h1 { color: #0f5c5c; font-size: clamp(2.4rem, 5vw, 3.5rem); }
+.sos-card { border: 1px solid #dbe4e8; box-shadow: 0 16px 44px rgba(15, 42, 50, .09); }
+.sos-card select, .sos-card textarea, .sos-card input[type="number"] { border: 1px solid #cbd5e1; background: #f8fafc; color: #16232c; }
+.sos-card select:focus, .sos-card textarea:focus, .sos-card input:focus { outline: 3px solid rgba(15, 92, 92, .16); border-color: #0f5c5c; }
+.sos-resource-fieldset { border: 1px solid #dbe4e8; border-radius: 12px; padding: 16px; margin: 0 0 24px; }
+.sos-resource-fieldset legend { padding: 0 8px; font-weight: 700; color: #16232c; }
+.sos-resource-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sos-resource-option { display: flex !important; align-items: center; gap: 9px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin: 0 !important; cursor: pointer; }
+.sos-resource-option input { accent-color: #0f5c5c; width: 17px; height: 17px; }
+.sos-extra-field { margin-bottom: 18px; }
+.sos-blood-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sos-blood-fields input { width: 100%; box-sizing: border-box; padding: 14px; border-radius: 10px; margin-bottom: 25px; font: inherit; }
+.sos-warning { border-width: 1px; }
+.sos-warning p { margin-bottom: 0; }
+.send-sos-button { border: 0; border-radius: 10px; min-height: 54px; font-weight: 700; box-shadow: 0 8px 18px rgba(215, 38, 61, .18); }
+.send-sos-button:hover { background: #b91f34; }
+@media (max-width: 640px) { .sos-header { padding: 18px 20px; } .sos-content { padding: 34px 16px 50px; } .sos-card { padding: 22px; } .sos-resource-options { grid-template-columns: 1fr; } .sos-blood-fields { grid-template-columns: 1fr; gap: 0; } }

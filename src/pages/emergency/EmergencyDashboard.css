@@ -1,0 +1,305 @@
+.dashboard-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+  color: #0f172a;
+}
+
+/* HEADER */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 22px 50px;
+
+  background: #ffffff;
+  border-bottom: 2px solid #bfdbfe;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #ef4444;
+}
+
+.location-display {
+  color: #475569;
+  font-size: 14px;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-content {
+  max-width: 1100px;
+  margin: auto;
+
+  padding: 60px 30px;
+}
+
+/* HERO */
+
+.dashboard-hero {
+  margin-bottom: 40px;
+}
+
+.dashboard-label {
+  color: #ef4444;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+.dashboard-hero h1 {
+  font-size: 44px;
+  margin: 12px 0;
+  color: #0e7490;
+}
+
+.dashboard-hero p {
+  color: #475569;
+  font-size: 17px;
+}
+
+/* SOS */
+
+.sos-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #fef2f2;
+
+  border: 2px solid #fca5a5;
+  border-radius: 16px;
+
+  padding: 25px 30px;
+
+  margin-bottom: 50px;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.1);
+}
+
+.sos-section h2 {
+  margin: 0 0 8px;
+  color: #0f172a;
+}
+
+.sos-section p {
+  margin: 0;
+  color: #7f1d1d;
+}
+
+.sos-button {
+  background: #ef4444;
+  color: white;
+
+  border: 2px solid #dc2626;
+  border-radius: 10px;
+
+  padding: 14px 22px;
+
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sos-button:hover {
+  background: #dc2626;
+}
+
+/* RESOURCES */
+
+.resources-section h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #0f172a;
+}
+
+.resource-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+}
+
+.resource-card {
+  background: #ffffff;
+
+  border: 2px solid #bbf7d0;
+  border-radius: 16px;
+
+  padding: 28px;
+
+  box-shadow: 0 6px 18px rgba(14, 116, 144, 0.1);
+  transition: 0.2s;
+}
+
+.resource-card:hover {
+  transform: translateY(-4px);
+  border-color: #ef4444;
+}
+
+.resource-icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.resource-card h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.resource-card p {
+  color: #475569;
+
+  line-height: 1.5;
+
+  min-height: 70px;
+}
+
+.resource-card button {
+  width: 100%;
+
+  padding: 12px;
+
+  background: transparent;
+
+  color: #0f172a;
+
+  border: 2px solid #93c5fd;
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.resource-card button:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+/* INFO */
+
+.dashboard-info {
+  margin-top: 60px;
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  border-radius: 16px;
+
+  border: 2px solid #bfdbfe;
+  box-shadow: 0 6px 18px rgba(14, 116, 144, 0.1);
+}
+
+.dashboard-info h2 {
+  margin-top: 0;
+  color: #0f172a;
+}
+
+.dashboard-info p {
+  color: #475569;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+  .dashboard-header {
+    padding: 20px;
+  }
+
+  .dashboard-content {
+    padding: 40px 20px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 34px;
+  }
+
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sos-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .sos-button {
+    width: 100%;
+  }
+
+}
+
+
+
+/* REQUEST HISTORY ENTRY */
+
+.request-history-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 35px;
+    padding: 25px 30px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(14, 116, 144, 0.08);
+}
+
+.history-entry-label {
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.request-history-entry h2 {
+    color: #0e7490;
+    margin: 8px 0;
+}
+
+.request-history-entry p {
+    color: #475569;
+}
+
+.request-history-entry button {
+    flex-shrink: 0;
+    padding: 13px 20px;
+    background: #ffffff;
+    color: #0e7490;
+    border: 2px solid #93c5fd;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.request-history-entry button:hover {
+    background: #0e7490;
+    border-color: #0e7490;
+    color: #ffffff;
+}
+
+@media (max-width: 650px) {
+    .request-history-entry {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .request-history-entry button {
+        width: 100%;
+    }
+}

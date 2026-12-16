@@ -1,0 +1,141 @@
+.matching-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+  color: white;
+}
+
+.matching-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 50px;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.matching-logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.matching-logo span {
+  color: #e63946;
+}
+
+.matching-header span {
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.matching-content {
+  max-width: 800px;
+  margin: auto;
+  padding: 70px 30px;
+  text-align: center;
+}
+
+.matching-icon {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.matching-label {
+  color: #e63946;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.matching-content h1 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.matching-description {
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 650px;
+  margin: auto;
+}
+
+.matching-card {
+  background: #ffffff;
+  border: 1px solid #dbe4e8;
+  border-radius: 16px;
+  margin-top: 40px;
+  padding: 10px 25px;
+  text-align: left;
+}
+
+.matching-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 5px;
+  border-bottom: 1px solid #dbe4e8;
+}
+
+.matching-item:last-child {
+  border-bottom: none;
+}
+
+.matching-item > span {
+  font-size: 30px;
+}
+
+.matching-item h3 {
+  margin: 0 0 5px;
+}
+
+.matching-item p {
+  margin: 0;
+  color: #64748b;
+}
+
+.matching-button {
+  margin-top: 35px;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #e63946;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.matching-button:hover {
+  background: #ff4d5a;
+}
+
+@media (max-width: 600px) {
+  .matching-header {
+    padding: 20px;
+  }
+
+  .matching-content {
+    padding: 45px 20px;
+  }
+
+  .matching-content h1 {
+    font-size: 32px;
+  }
+}.matching-note { color: #475569; font-size: 13px; margin-top: 14px; }
+.matching-item-copy { flex: 1; min-width: 0; }
+.matching-item small { display: block; color: #475569; margin-top: 6px; line-height: 1.45; }
+.match-status { color: #15803d; font-size: 13px; white-space: nowrap; }
+.match-status.is-unavailable { color: #dc2626; }
+.matching-button:hover { background: #c92d3c; }
+@media (max-width: 600px) { .matching-item { align-items: flex-start; flex-wrap: wrap; } .match-status { margin-left: 48px; } }
+
+/* ---- Light theme (matches the Emergency SOS form) ---- */
+.matching-page, .chain-page, .track-page { color: #0f172a; }
+.matching-header, .chain-header, .track-header { background: #ffffff; border-bottom: 2px solid #bfdbfe; }
+.matching-content h1, .chain-content h1, .track-content h1 { color: #0f5c5c; }
+.matching-card, .chain-card, .timeline, .request-id { box-shadow: 0 12px 32px rgba(15, 42, 50, .08); }
+.matching-item h3, .chain-step h2, .timeline-item h2, .request-id strong { color: #0f172a; }
+.timeline-circle { color: #334155; }
+.timeline-item.completed .timeline-circle, .timeline-item.active .timeline-circle, .step-number { color: #ffffff; }
+.track-new-button { color: #0f5c5c; }

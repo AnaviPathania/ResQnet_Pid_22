@@ -1,0 +1,279 @@
+
+.request-history-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+    color: #0f172a;
+}
+
+.request-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 50px;
+    background: #ffffff;
+    border-bottom: 2px solid #bfdbfe;
+}
+
+.request-history-logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.request-history-logo span {
+    color: #ef4444;
+}
+
+.history-back-button {
+    background: #ffffff;
+    border: 2px solid #93c5fd;
+    color: #0f172a;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.history-back-button:hover {
+    background: #eff6ff;
+}
+
+.request-history-content {
+    max-width: 1050px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.request-history-heading {
+    margin-bottom: 30px;
+}
+
+.history-eyebrow {
+    color: #ef4444;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.request-history-heading h1 {
+    color: #0e7490;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.request-history-heading > p:last-child {
+    color: #475569;
+    font-size: 16px;
+}
+
+.history-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    color: #475569;
+}
+
+.history-summary strong {
+    font-size: 25px;
+    color: #0e7490;
+}
+
+.history-request-list {
+    display: grid;
+    gap: 20px;
+}
+
+.history-request-card {
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(14, 116, 144, 0.08);
+}
+
+.history-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.history-request-code {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.history-card-top h2 {
+    margin: 7px 0;
+    font-size: 22px;
+}
+
+.history-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-fulfilled {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-partially_fulfilled {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.history-request-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #64748b;
+    font-size: 13px;
+    margin: 12px 0 22px;
+}
+
+.history-items {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 17px;
+}
+
+.history-items h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.history-resource-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.history-resource-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.history-resource-row small {
+    color: #64748b;
+}
+
+.history-resource-row > span {
+    color: #0e7490;
+    font-weight: bold;
+    text-align: right;
+}
+
+.history-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.history-card-bottom button,
+.history-empty button,
+.history-error button {
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.history-card-bottom button:hover,
+.history-empty button:hover,
+.history-error button:hover {
+    background: #dc2626;
+}
+
+.history-message,
+.history-empty,
+.history-error {
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    color: #475569;
+}
+
+.history-empty h2 {
+    color: #0e7490;
+}
+
+.history-error {
+    border-color: #fca5a5;
+}
+
+@media (max-width: 650px) {
+    .request-history-header {
+        padding: 18px 20px;
+        gap: 12px;
+    }
+
+    .request-history-logo {
+        font-size: 22px;
+    }
+
+    .request-history-content {
+        padding: 35px 16px;
+    }
+
+    .request-history-heading h1 {
+        font-size: 30px;
+    }
+
+    .history-card-top {
+        flex-direction: column;
+    }
+
+    .history-request-meta,
+    .history-card-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .history-resource-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-resource-row > span {
+        text-align: left;
+    }
+
+    .history-card-bottom button {
+        width: 100%;
+    }
+}

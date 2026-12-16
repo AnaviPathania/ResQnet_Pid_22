@@ -1,0 +1,97 @@
+
+.track-accounting,
+.track-resource-section {
+  background: #ffffff;
+  border: 1px solid #dbe4e8;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0;
+  box-shadow: 0 12px 32px rgba(15, 42, 50, .08);
+}
+
+.track-accounting h2,
+.track-resource-section h2 {
+  color: #0f5c5c;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+.track-accounting-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.track-accounting-card {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-accounting-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.track-accounting-card strong {
+  color: #0f172a;
+  font-size: 25px;
+}
+
+.track-legacy-warning {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 13px;
+  color: #9a3412;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+.track-resource-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #f8fafc;
+}
+
+.track-resource-card h3 {
+  color: #0f5c5c;
+  margin: 0 0 12px;
+}
+
+.track-resource-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 16px;
+}
+
+.track-resource-details p {
+  margin: 4px 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.track-resource-details strong {
+  color: #0f172a;
+}
+
+.track-item-status {
+  color: #64748b;
+  font-size: 13px;
+  margin: 14px 0 0;
+  text-transform: capitalize;
+}
+
+@media (max-width: 600px) {
+  .track-accounting,
+  .track-resource-section {
+    padding: 18px;
+  }
+}

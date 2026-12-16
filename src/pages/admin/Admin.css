@@ -1,0 +1,104 @@
+/* =========================================================================
+   Admin module — "command centre" look.
+   Imported once by AdminLayout.jsx; because Vite bundles every imported
+   CSS file together, these rules are then available to AdminDashboard,
+   Analytics, ResourceMap, and ShortagesAlerts too (all rendered as
+   AdminLayout's <Outlet /> children) without each needing its own import.
+   ========================================================================= */
+
+.admin-shell {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-6);
+}
+
+.admin-shell__header {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  color: #ffffff;
+}
+.admin-shell__header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.4;
+}
+.admin-shell__header h1 {
+  position: relative;
+  margin: 0;
+  color: #ffffff;
+}
+.admin-shell__header p {
+  position: relative;
+  margin: var(--space-1) 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+/* Tab-style sub navigation (reuses the existing .sub-navbar-links markup) */
+.admin-shell .sub-navbar-links {
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-1);
+  margin: 0 0 var(--space-4) !important;
+}
+.admin-shell .sub-navbar-links a {
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.admin-shell .sub-navbar-links a.active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ---------- Resource Map tiles ---------- */
+.city-tile {
+  text-align: center;
+  color: #ffffff;
+  font-weight: 600;
+}
+.city-tile p {
+  text-transform: capitalize;
+  margin: var(--space-1) 0 0;
+  opacity: 0.9;
+}
+.city-tile--available { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+.city-tile--low { background: linear-gradient(135deg, #ef6c00, #b45300); }
+.city-tile--critical {
+  background: linear-gradient(135deg, #c62828, #8e1616);
+  animation: statusCriticalPulse 1.6s ease-in-out infinite;
+}
+
+/* ---------- Analytics bars ---------- */
+.analytics-row { margin-bottom: var(--space-3); }
+.analytics-row p { margin: 0 0 var(--space-1); font-size: 0.9rem; color: var(--color-text-muted); }
+.analytics-track {
+  background: var(--color-bg);
+  height: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.analytics-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  width: 0%;
+  animation: analyticsFillIn 1s ease forwards;
+}
+@keyframes analyticsFillIn {
+  from { width: 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-tile--critical, .analytics-fill { animation: none !important; }
+}
